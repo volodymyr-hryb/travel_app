@@ -1,0 +1,74 @@
+form div {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    color: #666;
+}
+
+header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+.tour {
+    width: calc(100% + 48px);
+    margin: 16px -24px;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.tour-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.tour-img {
+    width: 260px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронювання турів</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<form method="post">
+    <div>
+        <label for="name">Ім'я:</label>
+        <input id="name" type="text" name="name" required/>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" required/>
+    </div>
+    <div>
+        <label for="title">Назва туру:</label>
+        <input id="title" type="text" name="title" required/>
+    </div>
+    <div>
+        <label for="people">Кількість людей:</label>
+        <input id="people" type="number" min="1" name="people" required/>
+    </div>
+    <button type="submit">Надіслати заявку</button>
+</form>
+{% if submitted %}<p>Заявку прийнято!</p>{% endif %}
+</body>
+</html>
