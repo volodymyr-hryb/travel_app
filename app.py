@@ -55,7 +55,15 @@ def booking_page():
         user_email = request.form.get("email")
         tour_title = request.form.get("title")
         people = request.form.get("people")
-        return render_template('booking.html',tours=tours, submitted=True)
+        return render_template(
+            'booking.html',
+            tours=tours,
+            submitted=True,
+            name=name,
+            user_email=user_email,
+            tour_title=tour_title,
+            people=people,
+        )
 
 @app.route('/about')
 def about_page():

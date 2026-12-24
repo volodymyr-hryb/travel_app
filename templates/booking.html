@@ -2,29 +2,63 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Бронювання турів</title>
+    <title>Бронювання турів — ТурЛенд</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-<form method="post">
-    <div>
-        <label for="name">Ім'я:</label>
-        <input id="name" type="text" name="name" required/>
-    </div>
-    <div>
-        <label for="email">Email:</label>
-        <input id="email" type="email" name="email" required/>
-    </div>
-    <div>
-        <label for="title">Назва туру:</label>
-        <input id="title" type="text" name="title" required/>
-    </div>
-    <div>
-        <label for="people">Кількість людей:</label>
-        <input id="people" type="number" min="1" name="people" required/>
-    </div>
-    <button type="submit">Надіслати заявку</button>
-</form>
-{% if submitted %}<p>Заявку прийнято!</p>{% endif %}
+<header>
+    <h1>ТурЛенд</h1>
+</header>
+<nav>
+    <a href="/">ГОЛОВНА</a>
+    <a href="/tours">ПЕРЕГЛЯНУТИ ТУРИ</a>
+    <a href="/booking">БРОНЮВАННЯ</a>
+    <a href="/about">ПРО НАС</a>
+</nav>
+
+<main class="booking-container">
+    <section class="booking-card">
+        <h2>Бронювання туру</h2>
+        <p class="booking-subtitle">Залиште заявку, і ми зв’яжемося з вами для підтвердження деталей.</p>
+
+        <form class="booking-form" method="post">
+            <div>
+                <label for="name">Ім'я:</label>
+                <input id="name" type="text" name="name" placeholder="Олена Коваленко" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input id="email" type="email" name="email" placeholder="olena@example.com" required>
+            </div>
+            <div>
+                <label for="title">Назва туру:</label>
+                <select id="title" name="title" required>
+                    <option value="">-- Оберіть тур --</option>
+                    {% for tour in tours %}
+                    <option value="{{ tour.title }}">{{ tour.title }} ({{ tour.city }}, {{ tour.price }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="people">Кількість людей:</label>
+                <input id="people" type="number" min="1" value="1" name="people" required>
+            </div>
+            <button class="btn-primary booking-submit" type="submit">Надіслати заявку</button>
+        </form>
+
+        {% if submitted %}
+        <div class="booking-success">
+            <strong>Заявку прийнято{% if name %}, {{ name }}{% endif %}!</strong>
+            {% if tour_title %}
+            <p>Тур: {{ tour_title }} · Кількість людей: {{ people }} · Email: {{ user_email }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 ТурЛенд</p>
+</footer>
 </body>
 </html>

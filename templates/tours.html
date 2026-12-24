@@ -2,22 +2,38 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Тури для вас</title>
+    <title>Тури для вас — ТурЛенд</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-{% for tour in tours %}
-<div class="tour-card">
-    <div class="tour-info">
-        <h2>{{tour.title}}</h2>
-        <p>Місце проведення: {{tour.city}}</p>
-        <p>У програмі: {{tour.description}}</p>
-        <p>Вартість: {{tour.price}}</p>
-        <p>Тур стартує: {{tour.date}}</p>
+<header>
+    <h1>ТурЛенд</h1>
+</header>
+<nav>
+    <a href="/">ГОЛОВНА</a>
+    <a href="/tours">ПЕРЕГЛЯНУТИ ТУРИ</a>
+    <a href="/booking">БРОНЮВАННЯ</a>
+    <a href="/about">ПРО НАС</a>
+</nav>
+
+<main>
+    {% for tour in tours %}
+    <div class="tour-card">
+        <div class="tour-info">
+            <h2>{{ tour.title }}</h2>
+            <p>Місце проведення: {{ tour.city }}</p>
+            <p>У програмі: {{ tour.description }}</p>
+            <p>Вартість: {{ tour.price }}</p>
+            <p>Тур стартує: {{ tour.date }}</p>
+        </div>
+        <img class="tour-img" src="{{ url_for('static', filename=tour.image) }}" alt="{{ tour.title }}">
     </div>
-    <img class="tour-img" src="{{ url_for('static', filename=tour.image) }}" alt="{{ tour.title }}">
-</div>
-{% endfor %}
-<a href="/booking">Перейти до бронювання</a>
+    {% endfor %}
+    <a class="btn-primary" href="/booking">Перейти до бронювання</a>
+</main>
+
+<footer>
+    <p>&copy; 2026 ТурЛенд</p>
+</footer>
 </body>
 </html>
